@@ -54,6 +54,11 @@
             position: sticky;
             top: 0;
             z-index: 100;
+            transition: padding 0.24s ease, box-shadow 0.24s ease;
+        }
+        .navbar-admin.scrolled {
+            padding: 8px 0;
+            box-shadow: 0 4px 12px rgba(31, 26, 23, 0.06);
         }
         .brand-wrap {
             display: flex;
@@ -488,6 +493,38 @@
             from { opacity: 0; transform: translateY(-6px); }
             to { opacity: 1; transform: translateY(0); }
         }
+        .back-top-btn {
+            position: fixed;
+            right: 18px;
+            bottom: 20px;
+            width: 42px;
+            height: 42px;
+            border-radius: 999px;
+            border: 1px solid var(--border-strong);
+            background: var(--bg-surface);
+            color: var(--text-primary);
+            box-shadow: 0 10px 24px rgba(31, 26, 23, 0.09);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            cursor: pointer;
+            z-index: 950;
+            opacity: 0;
+            transform: translateY(12px) scale(0.88);
+            pointer-events: none;
+            transition: opacity 0.24s ease, transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.18s ease, color 0.18s ease;
+        }
+        .back-top-btn.show {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+            pointer-events: auto;
+        }
+        .back-top-btn:hover {
+            background: var(--brand);
+            border-color: var(--brand);
+            color: #ffffff;
+        }
         @keyframes popIn {
             0% { opacity: 0.4; transform: scale(0.92); }
             70% { opacity: 1; transform: scale(1.03); }
@@ -510,7 +547,7 @@
 
 @include('partials.toast')
 
-<nav class="navbar-admin">
+<nav class="navbar-admin" id="adminNavbar">
     <div class="container d-flex justify-content-between align-items-center gap-2">
         <a href="{{ route('admin.menus.index') }}" class="brand-wrap">
             <span class="brand-mark"><img src="{{ asset('images/logo-snacker.png') }}" alt="Logo SNACKER"></span>
@@ -805,6 +842,10 @@
     </div>
 </div>
 
+<button type="button" class="back-top-btn" id="adminBackToTopBtn" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })" aria-label="Kembali ke atas" title="Kembali ke atas">
+    <i class="bi bi-arrow-up"></i>
+</button>
+
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 <script>
     const editModal = new bootstrap.Modal(document.getElementById('editMenuModal'));
@@ -872,6 +913,18 @@
         document.getElementById('deleteMenuName').textContent = nama;
         deleteModal.show();
     }
+
+    (function initAdminScrollUI() {
+        const navbar = document.getElementById('adminNavbar');
+        const backTopBtn = document.getElementById('adminBackToTopBtn');
+        const onScroll = () => {
+            const y = window.scrollY || window.pageYOffset || 0;
+            if (navbar) navbar.classList.toggle('scrolled', y > 24);
+            if (backTopBtn) backTopBtn.classList.toggle('show', y > 320);
+        };
+        window.addEventListener('scroll', onScroll, { passive: true });
+        onScroll();
+    })();
 </script>
 </body>
 </html>

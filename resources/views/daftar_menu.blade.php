@@ -69,6 +69,11 @@
             position: sticky;
             top: 0;
             z-index: 100;
+            transition: padding 0.24s ease, box-shadow 0.24s ease;
+        }
+        .navbar-custom.scrolled {
+            padding: 9px 0;
+            box-shadow: var(--shadow-sm);
         }
         .brand-wrap {
             display: flex;
@@ -564,6 +569,15 @@
         .menu-item.anim-in {
             animation: fadeSlideUp 0.26s cubic-bezier(0.22, 1, 0.36, 1) both;
         }
+        .menu-item.reveal-pending {
+            opacity: 0;
+            transform: translateY(16px) scale(0.985);
+        }
+        .menu-item.reveal-visible {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+            transition: opacity 0.4s cubic-bezier(0.22, 1, 0.36, 1), transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+        }
 
         .cat-badge {
             display: inline-block;
@@ -764,6 +778,74 @@
             display: flex;
             align-items: center;
             gap: 8px;
+            position: relative;
+            overflow: hidden;
+        }
+        .cart-footer.show .btn-checkout::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -65%;
+            width: 45%;
+            height: 100%;
+            background: linear-gradient(105deg, transparent 20%, rgba(255, 255, 255, 0.26) 50%, transparent 80%);
+            transform: skewX(-20deg);
+            animation: btnSheen 4.5s ease-in-out infinite;
+            pointer-events: none;
+        }
+        .bag-bounce {
+            display: inline-block;
+            animation: bagBounce 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        /* FLOATING +1 & BACK TO TOP */
+        .float-plus {
+            position: fixed;
+            pointer-events: none;
+            z-index: 1200;
+            font-weight: 800;
+            font-size: 12px;
+            color: #ffffff;
+            background: var(--brand);
+            padding: 3px 9px;
+            border-radius: 999px;
+            box-shadow: 0 4px 12px rgba(217, 78, 40, 0.35);
+            animation: floatPlusUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+        .back-top-btn {
+            position: fixed;
+            right: 18px;
+            bottom: 20px;
+            width: 42px;
+            height: 42px;
+            border-radius: 999px;
+            border: 1px solid var(--border-strong);
+            background: var(--bg-surface);
+            color: var(--text-primary);
+            box-shadow: var(--shadow-md);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            cursor: pointer;
+            z-index: 950;
+            opacity: 0;
+            transform: translateY(12px) scale(0.88);
+            pointer-events: none;
+            transition: opacity 0.24s ease, transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), bottom 0.3s ease, background-color 0.18s ease, color 0.18s ease;
+        }
+        .back-top-btn.show {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+            pointer-events: auto;
+        }
+        .back-top-btn:hover {
+            background: var(--brand);
+            border-color: var(--brand);
+            color: #ffffff;
+        }
+        body.has-cart .back-top-btn {
+            bottom: 88px;
         }
         .btn-checkout:hover {
             background: var(--wa-green-hover);
@@ -852,6 +934,21 @@
             25% { transform: translateX(-5px); }
             75% { transform: translateX(5px); }
         }
+        @keyframes floatPlusUp {
+            0% { opacity: 0; transform: translate(-50%, -15%) scale(0.72); }
+            25% { opacity: 1; transform: translate(-50%, -65%) scale(1.08); }
+            100% { opacity: 0; transform: translate(-50%, -185%) scale(0.95); }
+        }
+        @keyframes bagBounce {
+            0% { transform: scale(1) rotate(0deg); }
+            35% { transform: scale(1.25) rotate(-10deg); }
+            70% { transform: scale(0.94) rotate(5deg); }
+            100% { transform: scale(1) rotate(0deg); }
+        }
+        @keyframes btnSheen {
+            0%, 72% { left: -65%; }
+            100% { left: 135%; }
+        }
 
         @media (prefers-reduced-motion: reduce) {
             *, *::before, *::after {
@@ -878,6 +975,26 @@
             .cart-total-price { font-size: 18px; }
             .btn-checkout { padding: 10px 14px; font-size: 13px; flex-shrink: 0; white-space: nowrap; }
             .modal-footer { gap: 8px; flex-wrap: nowrap; }
+            .back-top-btn { right: 14px; bottom: 16px; width: 38px; height: 38px; font-size: 15px; }
+            body.has-cart .back-top-btn { bottom: 82px; }
+            #cartModal .modal-dialog {
+                margin: 0;
+                display: flex;
+                align-items: flex-end;
+                min-height: 100%;
+                max-width: 100%;
+            }
+            #cartModal .modal-content {
+                border-radius: 20px 20px 0 0;
+                border-bottom: none;
+            }
+            #cartModal.fade .modal-dialog {
+                transform: translateY(36px);
+                transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+            }
+            #cartModal.show .modal-dialog {
+                transform: translateY(0);
+            }
         }
     </style>
 </head>
@@ -887,12 +1004,12 @@
 @include('partials.toast')
 
 <!-- NAVBAR -->
-<nav class="navbar-custom">
+<nav class="navbar-custom" id="mainNavbar">
     <div class="container d-flex justify-content-between align-items-center">
-        <a href="#" class="brand-wrap">
-            <span class="brand-mark"><img src="{{ asset('images/logo-snacker.png') }}" alt="Logo SNACKER"></span>
+        <a href="#" class="brand-wrap" onclick="window.scrollTo({ top: 0, behavior: 'smooth' }); return false;">
+            <span class="brand-mark"><img src="{{ asset('images/logo-snacker.png') }}" alt="Logo WAROENG SNACKER"></span>
             <div>
-                <div class="brand-name">SNACKER</div>
+                <div class="brand-name">WAROENG SNACKER</div>
                 <div class="brand-sub">Pesan Antar Online</div>
             </div>
         </a>
@@ -1077,11 +1194,11 @@
                                             <i class="bi bi-dash"></i>
                                         </button>
                                         <span class="qty-num" id="qty-{{ $index }}">0</span>
-                                        <button type="button" class="btn-qty btn-plus-small" onclick="updateQty('{{ addslashes($menu['nama']) }}', {{ $menu['harga'] }}, 1, {{ $index }})">
+                                        <button type="button" class="btn-qty btn-plus-small" onclick="updateQty('{{ addslashes($menu['nama']) }}', {{ $menu['harga'] }}, 1, {{ $index }}, this)">
                                             <i class="bi bi-plus"></i>
                                         </button>
                                     </div>
-                                    <button type="button" class="btn-add-full" id="btn-add-{{ $index }}" onclick="updateQty('{{ addslashes($menu['nama']) }}', {{ $menu['harga'] }}, 1, {{ $index }})">
+                                    <button type="button" class="btn-add-full" id="btn-add-{{ $index }}" onclick="updateQty('{{ addslashes($menu['nama']) }}', {{ $menu['harga'] }}, 1, {{ $index }}, this)">
                                         <i class="bi bi-plus-lg"></i> Tambah
                                     </button>
                                 </div>
@@ -1100,12 +1217,17 @@
     </div>
 </div>
 
+<!-- BACK TO TOP -->
+<button type="button" class="back-top-btn" id="backToTopBtn" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })" aria-label="Kembali ke atas" title="Kembali ke atas">
+    <i class="bi bi-arrow-up"></i>
+</button>
+
 <!-- CART FOOTER -->
 <div class="cart-footer" id="cartBar">
     <div class="container d-flex justify-content-between align-items-center gap-2">
         <button type="button" class="cart-summary-btn" onclick="openCartModal()">
             <div class="cart-total-label">
-                <span><i class="bi bi-bag-check-fill me-1"></i> <span id="totalItem">0</span> item</span>
+                <span><i class="bi bi-bag-check-fill me-1" id="cartBagIcon"></i> <span id="totalItem">0</span> item</span>
                 <span class="cart-detail-pill">Lihat Detail <i class="bi bi-chevron-up"></i></span>
             </div>
             <div class="cart-total-price" id="totalPrice">Rp 0</div>
@@ -1153,6 +1275,7 @@ let cart = {};
 let activeCategory = 'semua';
 let selectedPayment = null;
 let cartModalInstance = null;
+let cardRevealObserver = null;
 
 document.addEventListener('DOMContentLoaded', () => {
     try {
@@ -1162,9 +1285,44 @@ document.addEventListener('DOMContentLoaded', () => {
     document.getElementById('nama_cust').value = '';
     document.getElementById('alamat_cust').value = '';
     document.getElementById('catatan_cust').value = '';
-    applyFilters(true);
+    initScrollUI();
+    initCardRevealObserver();
+    applyFilters(false, false);
     cartModalInstance = new bootstrap.Modal(document.getElementById('cartModal'));
 });
+
+function initScrollUI() {
+    const navbar = document.getElementById('mainNavbar');
+    const backTopBtn = document.getElementById('backToTopBtn');
+    const onScroll = () => {
+        const y = window.scrollY || window.pageYOffset || 0;
+        if (navbar) navbar.classList.toggle('scrolled', y > 24);
+        if (backTopBtn) backTopBtn.classList.toggle('show', y > 360);
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+}
+
+function initCardRevealObserver() {
+    if (!('IntersectionObserver' in window)) return;
+    cardRevealObserver = new IntersectionObserver((entries) => {
+        let batchIdx = 0;
+        entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            const el = entry.target;
+            el.style.transitionDelay = Math.min(batchIdx * 28, 160) + 'ms';
+            el.classList.remove('reveal-pending');
+            el.classList.add('reveal-visible');
+            cardRevealObserver.unobserve(el);
+            batchIdx++;
+        });
+    }, { threshold: 0.06, rootMargin: '0px 0px -20px 0px' });
+
+    document.querySelectorAll('.menu-item').forEach((item) => {
+        item.classList.add('reveal-pending');
+        cardRevealObserver.observe(item);
+    });
+}
 
 function clearInputError(el) {
     if (el && el.value.trim()) el.classList.remove('input-error');
@@ -1184,7 +1342,7 @@ function replayAnim(el, className) {
     el.classList.add(className);
 }
 
-function applyFilters(animate = false) {
+function applyFilters(animate = false, revealAll = true) {
     const query = (document.getElementById('menuSearch').value || '').trim().toLowerCase();
     let totalVisible = 0;
 
@@ -1199,6 +1357,11 @@ function applyFilters(animate = false) {
 
             item.style.display = show ? '' : 'none';
             if (show) {
+                if (animate || revealAll) {
+                    item.classList.remove('reveal-pending');
+                    item.classList.add('reveal-visible');
+                    item.style.transitionDelay = '';
+                }
                 if (animate) {
                     item.style.animationDelay = Math.min(totalVisible * 18, 220) + 'ms';
                     replayAnim(item, 'anim-in');
@@ -1222,10 +1385,28 @@ function applyFilters(animate = false) {
     document.getElementById('emptyState').classList.toggle('show', totalVisible === 0);
 }
 
-function updateQty(nama, harga, delta, id) {
+function spawnFloatPlus(triggerEl) {
+    if (!triggerEl || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const rect = triggerEl.getBoundingClientRect();
+    const badge = document.createElement('span');
+    badge.className = 'float-plus';
+    badge.textContent = '+1';
+    badge.style.left = (rect.left + rect.width / 2) + 'px';
+    badge.style.top = (rect.top + 4) + 'px';
+    document.body.appendChild(badge);
+    const cleanup = () => badge.remove();
+    badge.addEventListener('animationend', cleanup, { once: true });
+    setTimeout(cleanup, 750);
+}
+
+function updateQty(nama, harga, delta, id, triggerEl = null) {
     if (!cart[nama]) cart[nama] = { qty: 0, harga: harga, id: id };
     cart[nama].qty += delta;
     if (cart[nama].qty <= 0) delete cart[nama];
+
+    if (delta > 0 && triggerEl) {
+        spawnFloatPlus(triggerEl);
+    }
 
     const currentQty = cart[nama] ? cart[nama].qty : 0;
     const cardEl = document.getElementById(`card-${id}`);
@@ -1256,12 +1437,15 @@ function renderFooter() {
         totalH += cart[key].qty * cart[key].harga;
     }
     bar.classList.toggle('show', totalI > 0);
+    document.body.classList.toggle('has-cart', totalI > 0);
     const totalItemEl = document.getElementById('totalItem');
     const totalPriceEl = document.getElementById('totalPrice');
+    const bagIconEl = document.getElementById('cartBagIcon');
     totalItemEl.textContent = totalI;
     totalPriceEl.textContent = 'Rp ' + totalH.toLocaleString('id-ID');
     if (totalI > 0) {
         replayAnim(totalPriceEl, 'qty-pop');
+        replayAnim(bagIconEl, 'bag-bounce');
     }
 }
 
