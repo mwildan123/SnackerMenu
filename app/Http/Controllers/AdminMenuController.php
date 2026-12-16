@@ -69,6 +69,11 @@ class AdminMenuController extends Controller
             ->with('success', 'Kamu sudah keluar dari halaman admin.');
     }
 
+    public function redirectToIndex(): RedirectResponse
+    {
+        return redirect()->route('admin.menus.index');
+    }
+
     public function index(Request $request): View
     {
         $dbError = null;
@@ -83,13 +88,12 @@ class AdminMenuController extends Controller
         ];
 
         try {
-            if (!Schema::hasTable('menus') || !Schema::hasColumn('menus', 'gambar')) {
-                Artisan::call('migrate', ['--force' => true]);
+            $allMenus = Menu::orderBy('id')->get();
+            if ($allMenus->isEmpty()) {
+                Menu::seedIfEmpty();
+                $allMenus = Menu::orderBy('id')->get();
             }
 
-            Menu::seedIfEmpty();
-
-            $allMenus = Menu::orderBy('id')->get();
             $counts = [
                 'total' => $allMenus->count(),
                 'makanan' => $allMenus->where('kategori', 'makanan')->count(),
@@ -109,7 +113,26 @@ class AdminMenuController extends Controller
                 return $matchCat && $matchSearch;
             });
         } catch (\Throwable $e) {
-            $dbError = 'Database belum terhubung atau tabel belum siap (' . $e->getMessage() . ').';
+            try {
+                if (!Schema::hasTable('menus') || !Schema::hasColumn('menus', 'gambar')) {
+                    Artisan::call('migrate', ['--force' => true]);
+                    Menu::seedIfEmpty();
+                    $allMenus = Menu::orderBy('id')->get();
+                    $counts = [
+                        'total' => $allMenus->count(),
+                        'makanan' => $allMenus->where('kategori', 'makanan')->count(),
+                        'cemilan' => $allMenus->where('kategori', 'cemilan')->count(),
+                        'minuman' => $allMenus->where('kategori', 'minuman')->count(),
+                        'tersedia' => $allMenus->where('tersedia', true)->count(),
+                        'habis' => $allMenus->where('tersedia', false)->count(),
+                    ];
+                    $menus = $allMenus;
+                } else {
+                    $dbError = 'Database belum terhubung atau tabel belum siap (' . $e->getMessage() . ').';
+                }
+            } catch (\Throwable $inner) {
+                $dbError = 'Database belum terhubung atau tabel belum siap (' . $inner->getMessage() . ').';
+            }
         }
 
         return view('admin.menus', [
@@ -135,8 +158,14 @@ class AdminMenuController extends Controller
             ->with('success', "Menu \"{$data['nama']}\" berhasil ditambahkan.");
     }
 
-    public function update(Request $request, Menu $menu): RedirectResponse
+    public function update(Request $request, int $menuId): RedirectResponse
     {
+        $menu = Menu::find($menuId);
+        if (!$menu) {
+            return redirect()->route('admin.menus.index')
+                ->with('warning', 'Menu tidak ditemukan atau sudah dihapus.');
+        }
+
         $data = $this->validateMenu($request);
 
         if ($request->boolean('hapus_gambar')) {
@@ -155,8 +184,14 @@ class AdminMenuController extends Controller
             ->with('success', "Menu \"{$menu->nama}\" berhasil diperbarui.");
     }
 
-    public function toggle(Menu $menu): RedirectResponse
+    public function toggle(int $menuId): RedirectResponse
     {
+        $menu = Menu::find($menuId);
+        if (!$menu) {
+            return redirect()->route('admin.menus.index')
+                ->with('warning', 'Menu tidak ditemukan atau sudah dihapus.');
+        }
+
         $menu->tersedia = !$menu->tersedia;
         $menu->save();
 
@@ -166,8 +201,14 @@ class AdminMenuController extends Controller
             ->with('success', "Status \"{$menu->nama}\" diubah menjadi {$statusText}.");
     }
 
-    public function destroy(Menu $menu): RedirectResponse
+    public function destroy(int $menuId): RedirectResponse
     {
+        $menu = Menu::find($menuId);
+        if (!$menu) {
+            return redirect()->route('admin.menus.index')
+                ->with('info', 'Menu tersebut sudah dihapus sebelumnya.');
+        }
+
         $nama = $menu->nama;
         $this->deleteLocalImage($menu->gambar);
         $menu->delete();

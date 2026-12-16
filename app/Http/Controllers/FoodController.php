@@ -3,36 +3,33 @@
 namespace App\Http\Controllers;
 
 use App\Models\Menu;
-use Illuminate\Support\Facades\Schema;
 
 class FoodController extends Controller
 {
     public function index()
     {
         try {
-            if (Schema::hasTable('menus')) {
+            $rows = Menu::where('tersedia', true)
+                ->orderBy('id')
+                ->get(['nama', 'harga', 'kategori', 'gambar']);
+
+            if ($rows->isEmpty() && Menu::count() === 0) {
                 Menu::seedIfEmpty();
-
-                $hasGambar = Schema::hasColumn('menus', 'gambar');
-                $columns = $hasGambar
-                    ? ['nama', 'harga', 'kategori', 'gambar']
-                    : ['nama', 'harga', 'kategori'];
-
-                $dataMenu = Menu::where('tersedia', true)
+                $rows = Menu::where('tersedia', true)
                     ->orderBy('id')
-                    ->get($columns)
-                    ->map(static function (Menu $menu) use ($hasGambar) {
-                        return [
-                            'nama' => $menu->nama,
-                            'harga' => $menu->harga,
-                            'kategori' => $menu->kategori,
-                            'gambar_url' => $hasGambar ? Menu::resolveImageUrl($menu->gambar) : null,
-                        ];
-                    })
-                    ->toArray();
-
-                return view('daftar_menu', compact('dataMenu'));
+                    ->get(['nama', 'harga', 'kategori', 'gambar']);
             }
+
+            $dataMenu = $rows->map(static function (Menu $menu) {
+                return [
+                    'nama' => $menu->nama,
+                    'harga' => $menu->harga,
+                    'kategori' => $menu->kategori,
+                    'gambar_url' => Menu::resolveImageUrl($menu->gambar),
+                ];
+            })->toArray();
+
+            return view('daftar_menu', compact('dataMenu'));
         } catch (\Throwable $e) {
             // Fallback ke daftar default jika database belum dikonfigurasi/migrasi
         }

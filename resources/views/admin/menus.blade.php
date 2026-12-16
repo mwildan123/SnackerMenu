@@ -634,7 +634,7 @@
                     <i class="bi bi-plus-circle-fill"></i>
                     <span>Tambah Menu Baru</span>
                 </div>
-                <form method="POST" action="{{ route('admin.menus.store') }}" enctype="multipart/form-data" autocomplete="off">
+                <form method="POST" action="{{ route('admin.menus.store', [], false) }}" enctype="multipart/form-data" autocomplete="off" class="js-lock-submit" data-loading-text="Menyimpan...">
                     @csrf
                     <div class="mb-3">
                         <label class="form-label" for="addNama">Nama Menu</label>
@@ -725,7 +725,7 @@
                             </div>
                         </div>
                         <div class="menu-row-actions">
-                            <form method="POST" action="{{ route('admin.menus.toggle', $menu) }}" class="m-0">
+                            <form method="POST" action="{{ route('admin.menus.toggle', $menu, false) }}" class="m-0 js-lock-submit" data-loading-text="Memproses...">
                                 @csrf
                                 @method('PATCH')
                                 <button type="submit" class="status-pill {{ $menu->tersedia ? 'status-on' : 'status-off' }}" title="Klik untuk ubah status">
@@ -765,7 +765,7 @@
 <!-- EDIT MODAL -->
 <div class="modal fade" id="editMenuModal" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
-        <form method="POST" id="editMenuForm" enctype="multipart/form-data" class="modal-content">
+        <form method="POST" id="editMenuForm" enctype="multipart/form-data" class="modal-content js-lock-submit" data-loading-text="Menyimpan...">
             @csrf
             @method('PUT')
             <div class="modal-header">
@@ -824,7 +824,7 @@
 <!-- DELETE MODAL -->
 <div class="modal fade" id="deleteMenuModal" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered modal-sm">
-        <form method="POST" id="deleteMenuForm" class="modal-content">
+        <form method="POST" id="deleteMenuForm" class="modal-content js-lock-submit" data-loading-text="Menghapus...">
             @csrf
             @method('DELETE')
             <div class="modal-header">
@@ -850,7 +850,7 @@
 <script>
     const editModal = new bootstrap.Modal(document.getElementById('editMenuModal'));
     const deleteModal = new bootstrap.Modal(document.getElementById('deleteMenuModal'));
-    const baseAdminMenusUrl = @json(url('/' . config('snacker.admin_path') . '/menus'));
+    const baseAdminMenusUrl = @json('/' . config('snacker.admin_path') . '/menus');
 
     function previewMenuImage(input, boxId, imgId, nameId) {
         const file = input.files && input.files[0];
@@ -903,9 +903,35 @@
         showToast('Berhasil', @json(session('success')), 'success', 3400);
     @endif
 
+    @if(session('info'))
+        showToast('Informasi', @json(session('info')), 'info', 3400);
+    @endif
+
+    @if(session('warning'))
+        showToast('Perhatian', @json(session('warning')), 'warning', 4200);
+    @endif
+
     @if($errors->any())
         showToast('Gagal Menyimpan', @json($errors->first()), 'error', 4800);
     @endif
+
+    document.querySelectorAll('form.js-lock-submit').forEach((form) => {
+        form.addEventListener('submit', (e) => {
+            if (form.dataset.submitting === '1') {
+                e.preventDefault();
+                return;
+            }
+            form.dataset.submitting = '1';
+            const btn = form.querySelector('button[type="submit"]');
+            if (btn) {
+                btn.disabled = true;
+                const loadingText = form.dataset.loadingText;
+                if (loadingText && !btn.classList.contains('status-pill')) {
+                    btn.innerHTML = `<span class="spinner-border spinner-border-sm me-1" role="status" aria-hidden="true"></span>${loadingText}`;
+                }
+            }
+        });
+    });
 
     function openDeleteModal(btn) {
         const { id, nama } = btn.dataset;
