@@ -447,16 +447,28 @@
             align-items: center;
             justify-content: space-between;
             gap: 10px;
-            flex-wrap: wrap;
+            flex-wrap: nowrap;
         }
         .cat-tab-list {
             display: flex;
             gap: 8px;
+            flex: 1;
+            min-width: 0;
             overflow-x: auto;
             scrollbar-width: none;
             -ms-overflow-style: none;
         }
         .cat-tab-list::-webkit-scrollbar { display: none; }
+        .item-count {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-secondary);
+            background: var(--bg-subtle);
+            padding: 5px 12px;
+            border-radius: 999px;
+            flex-shrink: 0;
+            white-space: nowrap;
+        }
         .cat-tab {
             border: 1px solid var(--border);
             border-radius: 999px;
@@ -477,14 +489,6 @@
             background: var(--brand);
             border-color: var(--brand);
             color: #ffffff;
-        }
-        .item-count {
-            font-size: 12px;
-            font-weight: 600;
-            color: var(--text-secondary);
-            background: var(--bg-subtle);
-            padding: 5px 12px;
-            border-radius: 999px;
         }
 
         /* CATEGORY SECTION */
@@ -528,6 +532,23 @@
         .food-card.in-cart {
             border-color: var(--brand);
             box-shadow: 0 0 0 1px rgba(217, 78, 40, 0.15), var(--shadow-sm);
+        }
+        .food-photo-wrap {
+            width: 100%;
+            aspect-ratio: 4 / 3;
+            overflow: hidden;
+            background: var(--bg-subtle);
+            border-bottom: 1px solid var(--border);
+        }
+        .food-photo {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.3s ease;
+        }
+        .food-card:hover .food-photo {
+            transform: scale(1.04);
         }
         .menu-item.anim-in {
             animation: fadeSlideUp 0.26s cubic-bezier(0.22, 1, 0.36, 1) both;
@@ -821,97 +842,6 @@
             75% { transform: translateX(5px); }
         }
 
-        /* TOAST NOTIFICATIONS */
-        .toast-stack {
-            position: fixed;
-            top: 16px;
-            right: 16px;
-            z-index: 2050;
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-            width: min(360px, calc(100vw - 24px));
-            pointer-events: none;
-        }
-        .snacker-toast {
-            pointer-events: auto;
-            display: flex;
-            align-items: flex-start;
-            gap: 12px;
-            background: var(--bg-surface);
-            border: 1px solid var(--border);
-            border-left-width: 4px;
-            border-radius: 14px;
-            padding: 12px 14px;
-            box-shadow: 0 12px 30px rgba(31, 26, 23, 0.14);
-            animation: toastIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-        }
-        .snacker-toast.hiding {
-            animation: toastOut 0.2s ease forwards;
-        }
-        .snacker-toast.toast-warning { border-left-color: #d97706; }
-        .snacker-toast.toast-error { border-left-color: var(--danger); }
-        .snacker-toast.toast-success { border-left-color: var(--wa-green); }
-        .snacker-toast.toast-info { border-left-color: var(--brand); }
-
-        .toast-icon {
-            width: 34px;
-            height: 34px;
-            border-radius: 10px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 16px;
-            flex-shrink: 0;
-        }
-        .toast-warning .toast-icon { background: #fef3c7; color: #b45309; }
-        .toast-error .toast-icon { background: var(--danger-soft); color: var(--danger); }
-        .toast-success .toast-icon { background: #eef9f4; color: var(--wa-green); }
-        .toast-info .toast-icon { background: var(--brand-soft); color: var(--brand); }
-
-        .toast-content { flex: 1; min-width: 0; }
-        .toast-title {
-            font-size: 13px;
-            font-weight: 800;
-            color: var(--text-primary);
-            line-height: 1.25;
-        }
-        .toast-msg {
-            font-size: 12px;
-            color: var(--text-secondary);
-            line-height: 1.4;
-            margin-top: 2px;
-        }
-        .toast-close {
-            background: transparent;
-            border: none;
-            color: var(--text-muted);
-            font-size: 16px;
-            line-height: 1;
-            padding: 2px;
-            cursor: pointer;
-            border-radius: 6px;
-        }
-        .toast-close:hover {
-            color: var(--text-primary);
-            background: var(--bg-subtle);
-        }
-        @keyframes toastIn {
-            from { opacity: 0; transform: translateY(-10px) scale(0.97); }
-            to { opacity: 1; transform: translateY(0) scale(1); }
-        }
-        @keyframes toastOut {
-            from { opacity: 1; transform: translateY(0) scale(1); }
-            to { opacity: 0; transform: translateY(-8px) scale(0.97); }
-        }
-        @media (max-width: 576px) {
-            .toast-stack {
-                right: 50%;
-                transform: translateX(50%);
-                top: 12px;
-            }
-        }
-
         @media (prefers-reduced-motion: reduce) {
             *, *::before, *::after {
                 animation-duration: 0.01ms !important;
@@ -922,20 +852,28 @@
 
         /* RESPONSIVE */
         @media (max-width: 576px) {
-            .page-title { font-size: 22px; }
-            .menu-toolbar { top: 64px; padding: 10px 12px; }
+            .brand-mark { width: 32px; height: 32px; font-size: 16px; }
+            .brand-name { font-size: 17px; }
+            .loc-badge { padding: 5px 10px; font-size: 11px; }
+            .page-title { font-size: 21px; }
+            .order-panel { padding: 16px 14px; border-radius: 16px; }
+            .menu-toolbar { top: 60px; padding: 10px 12px; }
+            .cat-tab { padding: 6px 13px; font-size: 12px; }
+            .item-count { padding: 4px 10px; font-size: 11px; }
             .food-card .card-body { padding: 11px 12px 12px; }
             .food-name { font-size: 13px; min-height: 35px; }
             .food-price { font-size: 14px; }
+            .cart-summary-btn { min-width: 0; flex: 1; }
             .cart-total-price { font-size: 18px; }
-            .btn-checkout { padding: 11px 15px; font-size: 13px; }
+            .btn-checkout { padding: 10px 14px; font-size: 13px; flex-shrink: 0; white-space: nowrap; }
+            .modal-footer { gap: 8px; flex-wrap: nowrap; }
         }
     </style>
 </head>
 <body>
 
 <!-- TOAST NOTIFICATIONS -->
-<div class="toast-stack" id="toastStack" aria-live="polite" aria-atomic="true"></div>
+@include('partials.toast')
 
 <!-- NAVBAR -->
 <nav class="navbar-custom">
@@ -974,7 +912,7 @@
             <div class="col-12 col-lg-6">
                 <div class="mb-3">
                     <label class="form-label" for="nama_cust">Nama Pemesan</label>
-                    <input type="text" id="nama_cust" class="form-control form-input" placeholder="Masukkan nama lengkap" oninput="saveCustomerInfo()">
+                    <input type="text" id="nama_cust" class="form-control form-input" placeholder="Masukkan nama lengkap" autocomplete="off" oninput="clearInputError(this)">
                 </div>
 
                 <button type="button" onclick="getLocation(this)" class="btn btn-gps mb-3">
@@ -983,12 +921,12 @@
 
                 <div class="mb-3">
                     <label class="form-label" for="alamat_cust">Alamat Pengiriman</label>
-                    <textarea id="alamat_cust" class="form-control form-input" placeholder="Alamat lengkap + patokan agar kurir mudah menemukan lokasi" rows="3" oninput="saveCustomerInfo()"></textarea>
+                    <textarea id="alamat_cust" class="form-control form-input" placeholder="Alamat lengkap + patokan agar kurir mudah menemukan lokasi" rows="3" autocomplete="off" oninput="clearInputError(this)"></textarea>
                 </div>
 
                 <div>
                     <label class="form-label" for="catatan_cust">Catatan Pesanan (Opsional)</label>
-                    <input type="text" id="catatan_cust" class="form-control form-input" placeholder="Misal: Seblak level 3, pisang bakar keju coklat, sambal dipisah">
+                    <input type="text" id="catatan_cust" class="form-control form-input" placeholder="Misal: Seblak level 3, pisang bakar keju coklat, sambal dipisah" autocomplete="off">
                 </div>
             </div>
 
@@ -997,7 +935,7 @@
                 <div class="pay-section mt-0">
                     <label class="form-label">Metode Pembayaran</label>
                     <div class="pay-options">
-                        <div class="pay-opt selected" onclick="selectPayment('cod', this)">
+                        <div class="pay-opt" onclick="selectPayment('cod', this)">
                             <div class="check-mark"><i class="bi bi-check"></i></div>
                             <div class="pay-icon"><i class="bi bi-cash-stack"></i></div>
                             <div class="pay-name">COD</div>
@@ -1069,7 +1007,7 @@
 
                     <div class="pay-note" id="payNote">
                         <i class="bi bi-info-circle me-1"></i>
-                        <span id="payNoteText">Pembayaran langsung ke kurir saat pesanan sampai.</span>
+                        <span id="payNoteText">Pilih metode pembayaran terlebih dahulu.</span>
                     </div>
                 </div>
             </div>
@@ -1113,6 +1051,11 @@
                     @if($menu['kategori'] === $catKey)
                     <div class="col-6 col-md-4 col-lg-3 menu-item" data-category="{{ $menu['kategori'] }}" data-name="{{ strtolower($menu['nama']) }}">
                         <div class="food-card h-100" id="card-{{ $index }}">
+                            @if(!empty($menu['gambar_url']))
+                                <div class="food-photo-wrap">
+                                    <img src="{{ $menu['gambar_url'] }}" alt="{{ $menu['nama'] }}" class="food-photo" loading="lazy">
+                                </div>
+                            @endif
                             <div class="card-body d-flex flex-column">
                                 <span class="cat-badge">{{ $menu['kategori'] }}</span>
                                 <h3 class="food-name">{{ $menu['nama'] }}</h3>
@@ -1176,7 +1119,7 @@
             <div class="modal-body" id="cartModalBody"></div>
             <div class="px-3 pb-3 pt-1 border-top d-flex justify-content-between align-items-center">
                 <div>
-                    <div class="small text-muted" id="modalPayLabel">Pembayaran: COD</div>
+                    <div class="small text-muted" id="modalPayLabel">Pembayaran: Belum dipilih</div>
                     <div class="fw-bold fs-5" id="modalTotalPrice">Rp 0</div>
                 </div>
             </div>
@@ -1197,73 +1140,23 @@
 <script>
 let cart = {};
 let activeCategory = 'semua';
-let selectedPayment = 'cod';
+let selectedPayment = null;
 let cartModalInstance = null;
 
 document.addEventListener('DOMContentLoaded', () => {
-    restoreCustomerInfo();
+    try {
+        localStorage.removeItem('snacker_nama');
+        localStorage.removeItem('snacker_alamat');
+    } catch (e) {}
+    document.getElementById('nama_cust').value = '';
+    document.getElementById('alamat_cust').value = '';
+    document.getElementById('catatan_cust').value = '';
     applyFilters(true);
     cartModalInstance = new bootstrap.Modal(document.getElementById('cartModal'));
 });
 
-function saveCustomerInfo() {
-    const namaEl = document.getElementById('nama_cust');
-    const alamatEl = document.getElementById('alamat_cust');
-    if (namaEl.value.trim()) namaEl.classList.remove('input-error');
-    if (alamatEl.value.trim()) alamatEl.classList.remove('input-error');
-    try {
-        localStorage.setItem('snacker_nama', namaEl.value);
-        localStorage.setItem('snacker_alamat', alamatEl.value);
-    } catch (e) {}
-}
-
-function showToast(title, message, type = 'info', duration = 3600) {
-    const stack = document.getElementById('toastStack');
-    if (!stack) return;
-
-    const icons = {
-        warning: 'bi-exclamation-triangle-fill',
-        error: 'bi-x-circle-fill',
-        success: 'bi-check-circle-fill',
-        info: 'bi-info-circle-fill'
-    };
-
-    const toast = document.createElement('div');
-    toast.className = `snacker-toast toast-${type}`;
-    toast.innerHTML = `
-        <div class="toast-icon"><i class="bi ${icons[type] || icons.info}"></i></div>
-        <div class="toast-content">
-            <div class="toast-title">${escapeHtml(title)}</div>
-            <div class="toast-msg">${escapeHtml(message)}</div>
-        </div>
-        <button type="button" class="toast-close" aria-label="Tutup">&times;</button>
-    `;
-
-    const dismiss = () => {
-        if (toast.classList.contains('hiding')) return;
-        toast.classList.add('hiding');
-        setTimeout(() => toast.remove(), 200);
-    };
-
-    toast.querySelector('.toast-close').addEventListener('click', dismiss);
-    stack.appendChild(toast);
-
-    while (stack.children.length > 3) {
-        stack.firstElementChild.remove();
-    }
-
-    if (duration > 0) {
-        setTimeout(dismiss, duration);
-    }
-}
-
-function restoreCustomerInfo() {
-    try {
-        const savedNama = localStorage.getItem('snacker_nama');
-        const savedAlamat = localStorage.getItem('snacker_alamat');
-        if (savedNama) document.getElementById('nama_cust').value = savedNama;
-        if (savedAlamat) document.getElementById('alamat_cust').value = savedAlamat;
-    } catch (e) {}
+function clearInputError(el) {
+    if (el && el.value.trim()) el.classList.remove('input-error');
 }
 
 function filterMenu(kategori, el) {
@@ -1410,7 +1303,7 @@ function renderCartModal() {
         qris: 'Pembayaran: QRIS Snacker'
     };
     body.innerHTML = html;
-    document.getElementById('modalPayLabel').textContent = payNames[selectedPayment] || '';
+    document.getElementById('modalPayLabel').textContent = payNames[selectedPayment] || 'Pembayaran: Belum dipilih';
     document.getElementById('modalTotalPrice').textContent = 'Rp ' + total.toLocaleString('id-ID');
 }
 
@@ -1450,7 +1343,7 @@ function getLocation(btn) {
             const link = `https://www.google.com/maps?q=${lat},${lon}`;
             const time = new Date().toLocaleTimeString('id-ID');
             alamatField.value = `LINK LOKASI (${time})\n${link}\n\nDetail tambahan:\n`;
-            saveCustomerInfo();
+            clearInputError(alamatField);
             btn.innerHTML = origHTML; btn.disabled = false;
             showToast('Lokasi Ditemukan', 'Link Google Maps berhasil diisi. Tambahkan patokan jika perlu.', 'success');
         },
@@ -1554,6 +1447,12 @@ function sendWhatsApp() {
     }
     if (!Object.keys(cart).length) {
         showToast('Keranjang Kosong', 'Belum ada menu yang dipilih. Pilih minimal 1 menu dulu ya!', 'info');
+        return;
+    }
+    if (!selectedPayment) {
+        if (cartModalInstance) cartModalInstance.hide();
+        document.querySelector('.pay-section').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        showToast('Pilih Metode Pembayaran', 'Pilih metode pembayaran terlebih dahulu (COD, Transfer, E-Wallet, atau QRIS).', 'warning');
         return;
     }
 

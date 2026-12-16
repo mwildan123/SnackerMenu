@@ -33,9 +33,7 @@ class RouteServiceProvider extends ServiceProvider
                 ->prefix('api')
                 ->group(base_path('routes/api.php'));
 
-            // Use the api middleware stack for web routes on Vercel so Laravel
-            // does not require OpenSSL via the web session/cookie middleware.
-            Route::middleware('api')
+            Route::middleware('web')
                 ->group(base_path('routes/web.php'));
         });
     }

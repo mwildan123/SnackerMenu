@@ -1,9 +1,9 @@
 FROM php:8.2-apache
 
-# Install system dependencies & PHP extensions required by Laravel
+# Install system dependencies & PHP extensions required by Laravel (MySQL & PostgreSQL)
 RUN apt-get update && apt-get install -y \
-    git unzip libzip-dev libonig-dev \
-    && docker-php-ext-install mbstring zip \
+    git unzip libzip-dev libonig-dev libpq-dev \
+    && docker-php-ext-install mbstring zip pdo_mysql pdo_pgsql \
     && a2enmod rewrite \
     && rm -rf /var/lib/apt/lists/*
 
@@ -24,5 +24,5 @@ RUN mkdir -p storage/framework/sessions storage/framework/views storage/framewor
     && composer install --no-dev --optimize-autoloader --no-interaction \
     && chown -R www-data:www-data storage bootstrap/cache
 
-# Bind Apache to Render's dynamic $PORT, cache config/routes/views, and start Apache
-CMD sh -c "sed -ri \"s/Listen [0-9]+/Listen \${PORT:-10000}/g\" /etc/apache2/ports.conf && sed -ri \"s/<VirtualHost \\*:[0-9]+>/<VirtualHost *:\${PORT:-10000}>/g\" /etc/apache2/sites-available/000-default.conf && php artisan config:cache && php artisan route:cache && php artisan view:cache && apache2-foreground"
+# Bind Apache to Render's dynamic $PORT, run migrations, cache config/routes/views, and start Apache
+CMD sh -c "sed -ri \"s/Listen [0-9]+/Listen \${PORT:-10000}/g\" /etc/apache2/ports.conf && sed -ri \"s/<VirtualHost \\*:[0-9]+>/<VirtualHost *:\${PORT:-10000}>/g\" /etc/apache2/sites-available/000-default.conf && (php artisan migrate --force || true) && php artisan config:cache && php artisan route:cache && php artisan view:cache && apache2-foreground"
