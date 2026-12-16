@@ -1,0 +1,9 @@
+.git
+.github
+/node_modules
+/vendor
+/bootstrap/cache/*.php
+/storage/logs/*.log
+.env
+.env.backup
+.env.production
