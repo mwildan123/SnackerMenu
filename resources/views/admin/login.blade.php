@@ -11,22 +11,22 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
     <style>
         :root {
-            --bg-page: #f7f4ef;
+            --bg-page: #f8f5f4;
             --bg-surface: #ffffff;
-            --bg-subtle: #f1ece4;
-            --border: #e6dfd5;
-            --text-primary: #1f1a17;
-            --text-secondary: #5e544b;
-            --text-muted: #8c8177;
-            --brand: #d94e28;
-            --brand-hover: #bf411e;
+            --bg-subtle: #f2eceb;
+            --border: #e6dedd;
+            --text-primary: #181414;
+            --text-secondary: #584e4d;
+            --text-muted: #8a7f7e;
+            --brand: #be1e24;
+            --brand-hover: #99161b;
         }
         * { box-sizing: border-box; }
         body {
             font-family: 'Plus Jakarta Sans', sans-serif;
             background:
-                radial-gradient(circle at 18% 15%, rgba(217, 78, 40, 0.08), transparent 45%),
-                radial-gradient(circle at 85% 85%, rgba(217, 119, 6, 0.07), transparent 45%),
+                radial-gradient(circle at 18% 15%, rgba(190, 30, 36, 0.08), transparent 45%),
+                radial-gradient(circle at 85% 85%, rgba(24, 20, 20, 0.06), transparent 45%),
                 var(--bg-page);
             color: var(--text-primary);
             min-height: 100vh;
@@ -50,7 +50,7 @@
             height: 340px;
             top: -90px;
             left: -80px;
-            background: radial-gradient(circle, rgba(217, 78, 40, 0.14), transparent 68%);
+            background: radial-gradient(circle, rgba(190, 30, 36, 0.12), transparent 68%);
             animation: floatBlob 8s ease-in-out infinite alternate;
         }
         body::after {
@@ -58,7 +58,7 @@
             height: 380px;
             bottom: -110px;
             right: -90px;
-            background: radial-gradient(circle, rgba(245, 158, 11, 0.14), transparent 68%);
+            background: radial-gradient(circle, rgba(24, 20, 20, 0.08), transparent 68%);
             animation: floatBlob 10s ease-in-out infinite alternate-reverse;
         }
         .login-card {
@@ -81,7 +81,7 @@
             left: 0;
             right: 0;
             height: 4px;
-            background: linear-gradient(90deg, #d94e28, #f59e0b, #d94e28);
+            background: linear-gradient(90deg, #be1e24, #181414, #be1e24);
             background-size: 200% 100%;
             animation: gradientShift 4s ease infinite;
         }
@@ -145,7 +145,7 @@
         .form-control:focus {
             background: var(--bg-surface);
             border-color: var(--brand);
-            box-shadow: 0 0 0 3px rgba(217, 78, 40, 0.12);
+            box-shadow: 0 0 0 3px rgba(190, 30, 36, 0.12);
         }
         .pass-wrap {
             position: relative;
@@ -180,7 +180,7 @@
             background: var(--brand-hover);
             color: #ffffff;
             transform: translateY(-1px);
-            box-shadow: 0 6px 18px rgba(217, 78, 40, 0.24);
+            box-shadow: 0 6px 18px rgba(190, 30, 36, 0.24);
         }
         .btn-login:active {
             transform: scale(0.97);

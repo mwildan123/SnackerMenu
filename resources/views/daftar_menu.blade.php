@@ -16,26 +16,26 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
     <style>
         :root {
-            --bg-page: #f7f4ef;
+            --bg-page: #f8f5f4;
             --bg-surface: #ffffff;
-            --bg-subtle: #f1ece4;
-            --border: #e6dfd5;
-            --border-strong: #d5cbc0;
-            --text-primary: #1f1a17;
-            --text-secondary: #5e544b;
-            --text-muted: #8c8177;
-            --brand: #d94e28;
-            --brand-hover: #bf411e;
-            --brand-soft: #fdf0eb;
-            --brand-border: #f5c6b5;
+            --bg-subtle: #f2eceb;
+            --border: #e6dedd;
+            --border-strong: #d4c9c7;
+            --text-primary: #181414;
+            --text-secondary: #584e4d;
+            --text-muted: #8a7f7e;
+            --brand: #be1e24;
+            --brand-hover: #99161b;
+            --brand-soft: #fdf0f0;
+            --brand-border: #f2c2c4;
             --wa-green: #16803c;
             --wa-green-hover: #126931;
             --danger: #dc2626;
             --danger-soft: #fef2f2;
             --danger-border: #fecaca;
-            --shadow-xs: 0 1px 3px rgba(31, 26, 23, 0.05);
-            --shadow-sm: 0 4px 12px rgba(31, 26, 23, 0.06);
-            --shadow-md: 0 10px 24px rgba(31, 26, 23, 0.08);
+            --shadow-xs: 0 1px 3px rgba(24, 20, 20, 0.05);
+            --shadow-sm: 0 4px 12px rgba(24, 20, 20, 0.06);
+            --shadow-md: 0 10px 24px rgba(24, 20, 20, 0.08);
         }
 
         * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -202,7 +202,7 @@
         .form-input:focus {
             background: var(--bg-surface) !important;
             border-color: var(--brand) !important;
-            box-shadow: 0 0 0 3px rgba(217, 78, 40, 0.12) !important;
+            box-shadow: 0 0 0 3px rgba(190, 30, 36, 0.12) !important;
         }
         .form-input::placeholder { color: var(--text-muted) !important; }
         .form-input.input-error {
@@ -225,7 +225,7 @@
         }
         .btn-gps i { color: var(--brand); }
         .btn-gps:hover {
-            background: #e9e2d8;
+            background: #e9e0df;
             color: var(--text-primary);
         }
 
@@ -547,7 +547,7 @@
         }
         .food-card.in-cart {
             border-color: var(--brand);
-            box-shadow: 0 0 0 1px rgba(217, 78, 40, 0.15), var(--shadow-sm);
+            box-shadow: 0 0 0 1px rgba(190, 30, 36, 0.16), var(--shadow-sm);
         }
         .food-photo-wrap {
             width: 100%;
@@ -594,9 +594,9 @@
             color: var(--text-secondary);
         }
         .menu-item[data-category="makanan"] .cat-badge {
-            background: #fdf1ea;
-            border-color: #f5d0bc;
-            color: #b93815;
+            background: #fdf0f0;
+            border-color: #f2c2c4;
+            color: #a61b20;
         }
         .menu-item[data-category="cemilan"] .cat-badge {
             background: #fef7e6;
@@ -809,7 +809,7 @@
             background: var(--brand);
             padding: 3px 9px;
             border-radius: 999px;
-            box-shadow: 0 4px 12px rgba(217, 78, 40, 0.35);
+            box-shadow: 0 4px 12px rgba(190, 30, 36, 0.32);
             animation: floatPlusUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
         }
         .back-top-btn {

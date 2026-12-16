@@ -16,11 +16,11 @@
         align-items: flex-start;
         gap: 12px;
         background: var(--bg-surface, #ffffff);
-        border: 1px solid var(--border, #e6dfd5);
+        border: 1px solid var(--border, #e6dedd);
         border-left-width: 4px;
         border-radius: 14px;
         padding: 12px 14px;
-        box-shadow: 0 12px 30px rgba(31, 26, 23, 0.14);
+        box-shadow: 0 12px 30px rgba(24, 20, 20, 0.14);
         animation: toastIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
     .snacker-toast.hiding {
@@ -29,7 +29,7 @@
     .snacker-toast.toast-warning { border-left-color: #d97706; }
     .snacker-toast.toast-error { border-left-color: var(--danger, #dc2626); }
     .snacker-toast.toast-success { border-left-color: var(--wa-green, #16803c); }
-    .snacker-toast.toast-info { border-left-color: var(--brand, #d94e28); }
+    .snacker-toast.toast-info { border-left-color: var(--brand, #be1e24); }
 
     .toast-icon {
         width: 34px;
@@ -44,25 +44,25 @@
     .toast-warning .toast-icon { background: #fef3c7; color: #b45309; }
     .toast-error .toast-icon { background: var(--danger-soft, #fef2f2); color: var(--danger, #dc2626); }
     .toast-success .toast-icon { background: #eef9f4; color: var(--wa-green, #16803c); }
-    .toast-info .toast-icon { background: var(--brand-soft, #fdf0eb); color: var(--brand, #d94e28); }
+    .toast-info .toast-icon { background: var(--brand-soft, #fdf0f0); color: var(--brand, #be1e24); }
 
     .toast-content { flex: 1; min-width: 0; }
     .toast-title {
         font-size: 13px;
         font-weight: 800;
-        color: var(--text-primary, #1f1a17);
+        color: var(--text-primary, #181414);
         line-height: 1.25;
     }
     .toast-msg {
         font-size: 12px;
-        color: var(--text-secondary, #5e544b);
+        color: var(--text-secondary, #584e4d);
         line-height: 1.4;
         margin-top: 2px;
     }
     .toast-close {
         background: transparent;
         border: none;
-        color: var(--text-muted, #8c8177);
+        color: var(--text-muted, #8a7f7e);
         font-size: 16px;
         line-height: 1;
         padding: 2px;
@@ -70,8 +70,8 @@
         border-radius: 6px;
     }
     .toast-close:hover {
-        color: var(--text-primary, #1f1a17);
-        background: var(--bg-subtle, #f1ece4);
+        color: var(--text-primary, #181414);
+        background: var(--bg-subtle, #f2eceb);
     }
     @keyframes toastIn {
         from { opacity: 0; transform: translateY(-10px) scale(0.97); }

@@ -11,18 +11,18 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
     <style>
         :root {
-            --bg-page: #f7f4ef;
+            --bg-page: #f8f5f4;
             --bg-surface: #ffffff;
-            --bg-subtle: #f1ece4;
-            --border: #e6dfd5;
-            --border-strong: #d5cbc0;
-            --text-primary: #1f1a17;
-            --text-secondary: #5e544b;
-            --text-muted: #8c8177;
-            --brand: #d94e28;
-            --brand-hover: #bf411e;
-            --brand-soft: #fdf0eb;
-            --brand-border: #f5c6b5;
+            --bg-subtle: #f2eceb;
+            --border: #e6dedd;
+            --border-strong: #d4c9c7;
+            --text-primary: #181414;
+            --text-secondary: #584e4d;
+            --text-muted: #8a7f7e;
+            --brand: #be1e24;
+            --brand-hover: #99161b;
+            --brand-soft: #fdf0f0;
+            --brand-border: #f2c2c4;
             --wa-green: #16803c;
             --danger: #dc2626;
             --danger-soft: #fef2f2;
@@ -152,7 +152,7 @@
             left: 0;
             right: 0;
             height: 3px;
-            background: linear-gradient(90deg, #d94e28, #f59e0b, #d94e28);
+            background: linear-gradient(90deg, #be1e24, #181414, #be1e24);
             background-size: 200% 100%;
             animation: gradientShift 4s ease infinite;
         }
@@ -194,7 +194,7 @@
             flex-shrink: 0;
         }
         .stat-icon-total { background: var(--brand-soft); color: var(--brand); }
-        .stat-icon-makanan { background: #fff1eb; color: #c2410c; }
+        .stat-icon-makanan { background: #fdf0f0; color: #a61b20; }
         .stat-icon-cemilan { background: #fef7e6; color: #b45309; }
         .stat-icon-minuman { background: #eef9f4; color: #047857; }
         .stat-label {
@@ -229,7 +229,7 @@
         .form-control:focus, .form-select:focus {
             background: var(--bg-surface);
             border-color: var(--brand);
-            box-shadow: 0 0 0 3px rgba(217, 78, 40, 0.12);
+            box-shadow: 0 0 0 3px rgba(190, 30, 36, 0.12);
         }
         .btn-brand {
             background: var(--brand);
@@ -245,7 +245,7 @@
             background: var(--brand-hover);
             color: #ffffff;
             transform: translateY(-1px);
-            box-shadow: 0 5px 14px rgba(217, 78, 40, 0.22);
+            box-shadow: 0 5px 14px rgba(190, 30, 36, 0.22);
         }
         .btn-brand:active,
         .btn-act:active,
@@ -266,7 +266,7 @@
             display: inline-block;
             border: 1px solid var(--border);
         }
-        .cat-makanan { background: #fdf1ea; border-color: #f5d0bc; color: #b93815; }
+        .cat-makanan { background: #fdf0f0; border-color: #f2c2c4; color: #a61b20; }
         .cat-cemilan { background: #fef7e6; border-color: #f5dfb0; color: #a16207; }
         .cat-minuman { background: #eef9f4; border-color: #c5ead8; color: #047857; }
 
@@ -420,7 +420,7 @@
             background: var(--brand);
             border-color: var(--brand);
             color: #ffffff;
-            box-shadow: 0 4px 12px rgba(217, 78, 40, 0.22);
+            box-shadow: 0 4px 12px rgba(190, 30, 36, 0.22);
         }
         .modal-content {
             border-radius: 16px;
