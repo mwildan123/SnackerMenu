@@ -4,7 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Kelola Menu - Admin SNACKER</title>
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23d94e28'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial, sans-serif' font-weight='800' font-size='34' fill='%23ffffff'%3ES%3C/text%3E%3C/svg%3E">
+    <link rel="icon" type="image/png" href="{{ asset('images/logo-snacker.png') }}">
+    <link rel="apple-touch-icon" href="{{ asset('images/logo-snacker.png') }}">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
@@ -62,20 +63,28 @@
             color: var(--text-primary);
         }
         .brand-mark {
-            width: 38px;
-            height: 38px;
-            border-radius: 11px;
-            background: linear-gradient(135deg, #d94e28, #ea6a38);
-            color: #ffffff;
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            background: #ffffff;
+            border: 1px solid var(--border);
+            padding: 2px;
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            font-size: 17px;
-            box-shadow: 0 4px 12px rgba(217, 78, 40, 0.22);
+            overflow: hidden;
+            flex-shrink: 0;
+            box-shadow: 0 2px 8px rgba(31, 26, 23, 0.08);
             transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
         }
+        .brand-mark img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            display: block;
+        }
         .brand-wrap:hover .brand-mark {
-            transform: rotate(-6deg) scale(1.06);
+            transform: scale(1.04);
         }
         .brand-name {
             font-weight: 800;
@@ -343,7 +352,7 @@
         }
         .filter-tabs-scroll::-webkit-scrollbar { display: none; }
         @media (max-width: 576px) {
-            .brand-mark { width: 34px; height: 34px; font-size: 15px; }
+            .brand-mark { width: 36px; height: 36px; border-radius: 10px; }
             .brand-name { font-size: 16px; }
             .panel-card { padding: 14px; border-radius: 14px; }
             .stat-box { padding: 11px 12px; gap: 10px; }
@@ -504,7 +513,7 @@
 <nav class="navbar-admin">
     <div class="container d-flex justify-content-between align-items-center gap-2">
         <a href="{{ route('admin.menus.index') }}" class="brand-wrap">
-            <span class="brand-mark"><i class="bi bi-sliders"></i></span>
+            <span class="brand-mark"><img src="{{ asset('images/logo-snacker.png') }}" alt="Logo SNACKER"></span>
             <div>
                 <div class="brand-name">Admin SNACKER</div>
                 <div class="brand-sub">Kelola Menu &amp; Harga</div>

@@ -8,7 +8,9 @@
     <meta property="og:type" content="website">
     <meta property="og:title" content="SNACKER - Pesan Makanan Online | Kotabaru Cikampek">
     <meta property="og:description" content="Pilih 67+ menu makanan, cemilan, dan minuman favoritmu, lalu pesan langsung via WhatsApp.">
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23d94e28'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial, sans-serif' font-weight='800' font-size='34' fill='%23ffffff'%3ES%3C/text%3E%3C/svg%3E">
+    <meta property="og:image" content="{{ asset('images/logo-snacker.png') }}">
+    <link rel="icon" type="image/png" href="{{ asset('images/logo-snacker.png') }}">
+    <link rel="apple-touch-icon" href="{{ asset('images/logo-snacker.png') }}">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
@@ -75,15 +77,24 @@
             text-decoration: none;
         }
         .brand-mark {
-            width: 36px;
-            height: 36px;
-            border-radius: 10px;
-            background: var(--brand);
-            color: #ffffff;
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            background: #ffffff;
+            border: 1px solid var(--border);
+            padding: 2px;
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            font-size: 18px;
+            overflow: hidden;
+            flex-shrink: 0;
+            box-shadow: var(--shadow-xs);
+        }
+        .brand-mark img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            display: block;
         }
         .brand-name {
             font-weight: 800;
@@ -852,7 +863,7 @@
 
         /* RESPONSIVE */
         @media (max-width: 576px) {
-            .brand-mark { width: 32px; height: 32px; font-size: 16px; }
+            .brand-mark { width: 38px; height: 38px; border-radius: 10px; }
             .brand-name { font-size: 17px; }
             .loc-badge { padding: 5px 10px; font-size: 11px; }
             .page-title { font-size: 21px; }
@@ -879,7 +890,7 @@
 <nav class="navbar-custom">
     <div class="container d-flex justify-content-between align-items-center">
         <a href="#" class="brand-wrap">
-            <span class="brand-mark"><i class="bi bi-fire"></i></span>
+            <span class="brand-mark"><img src="{{ asset('images/logo-snacker.png') }}" alt="Logo SNACKER"></span>
             <div>
                 <div class="brand-name">SNACKER</div>
                 <div class="brand-sub">Pesan Antar Online</div>
