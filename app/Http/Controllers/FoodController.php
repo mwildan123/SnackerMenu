@@ -33,7 +33,7 @@ class FoodController extends Controller
             ['nama' => 'Nasi Goreng Teri', 'harga' => 15000, 'kategori' => 'makanan'],
             ['nama' => 'Nasi Goreng Komplit', 'harga' => 17000, 'kategori' => 'makanan'],
             ['nama' => 'Kwetiau Komplit', 'harga' => 15000, 'kategori' => 'makanan'],
-            ['nama' => 'Mie Tek-Tek', 'harga' => 15000, 'kategori' => 'makanan'],
+            ['nama' => 'Mie Tek-tek', 'harga' => 15000, 'kategori' => 'makanan'],
             ['nama' => 'Makaroni Basah Telor', 'harga' => 12000, 'kategori' => 'makanan'],
             ['nama' => 'Makaroni Basah Komplit', 'harga' => 15000, 'kategori' => 'makanan'],
             ['nama' => 'Sop Iga Sapi', 'harga' => 20000, 'kategori' => 'makanan'],
